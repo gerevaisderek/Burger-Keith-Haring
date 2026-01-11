@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Haring Blue Burger — TR/EN</title>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root {
+--haring-red: #ff0000;
+--haring-yellow: #ffec00;
+--haring-blue: #0021ff; /* Haring Mavisi */
+--haring-dark-blue: #000e5c; /* Siyah yerine geçecek derin mavi */
+--haring-orange: #ff9000;
+--text: #000e5c;
+--bg: #fff;
+}
+
+body {
+margin: 0;
+font-family: 'Comic Neue', cursive;
+background: var(--bg);
+color: var(--text);
+/* Arka planda hafif mavi noktalar */
+background-image: radial-gradient(var(--haring-blue) 1.5px, transparent 1.5px);
+background-size: 25px 25px;
+background-color: #f0f4ff;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px;
+border-bottom: 6px solid var(--haring-dark-blue);
+background: var(--haring-yellow);
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo span {
+background: var(--haring-dark-blue);
+color: #fff;
+font-family: 'Permanent Marker', cursive;
+font-size: 1.5rem;
+padding: 10px 15px;
+border: 3px solid var(--haring-blue);
+transform: rotate(-3deg);
+box-shadow: 4px 4px 0px var(--haring-blue);
+}
+
+.logo div {
+font-size: 1.8rem;
+font-weight: 900;
+text-transform: uppercase;
+color: var(--haring-dark-blue);
+}
+
+.lang-switch {
+display: flex;
+gap: 10px;
+}
+
+.lang-switch button {
+border: 4px solid var(--haring-dark-blue);
+background: #fff;
+padding: 8px 14px;
+font-weight: 900;
+color: var(--haring-dark-blue);
+cursor: pointer;
+transition: 0.2s;
+box-shadow: 5px 5px 0px var(--haring-blue);
+}
+
+.lang-switch button.active {
+background: var(--haring-blue);
+color: #fff;
+transform: translate(3px, 3px);
+box-shadow: 0px 0px 0px;
+}
+
+main {
+padding: 40px 20px;
+}
+
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 35px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.menu-card {
+background: #fff;
+border: 6px solid var(--haring-dark-blue);
+padding: 22px;
+text-align: center;
+box-shadow: 12px 12px 0px var(--haring-blue);
+transition: all 0.2s ease;
+position: relative;
+}
+
+.menu-card:hover {
+transform: translateY(-8px);
+box-shadow: 15px 15px 0px var(--haring-red);
+border-color: var(--haring-blue);
+}
+
+/* Haring Enerji Çizgileri */
+.menu-card::before {
+content: '|||';
+position: absolute;
+top: -15px;
+right: 15px;
+font-size: 2rem;
+color: var(--haring-red);
+font-weight: 900;
+}
+
+.menu-card img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+border: 5px solid var(--haring-dark-blue);
+margin-bottom: 15px;
+}
+
+.menu-card h3 {
+margin: 10px 0;
+font-size: 1.6rem;
+text-transform: uppercase;
+background: var(--haring-dark-blue);
+color: var(--haring-yellow);
+display: inline-block;
+padding: 6px 18px;
+transform: rotate(-1.5deg);
+}
+
+.menu-card p {
+font-weight: 800;
+font-size: 1rem;
+color: var(--haring-dark-blue);
+}
+
+/* Dinamik Modal */
+.modal {
+display: none;
+position: fixed;
+z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 14, 92, 0.85); /* Derin mavi overlay */
+justify-content: center;
+align-items: center;
+}
+
+.modal-content {
+background: var(--haring-orange);
+padding: 30px;
+border: 8px solid var(--haring-dark-blue);
+max-width: 450px;
+width: 90%;
+text-align: center;
+position: relative;
+max-height: 80%;
+overflow-y: auto;
+box-shadow: 20px 20px 0px var(--haring-blue);
+}
+
+.close {
+position: absolute;
+    top: 5px;
+    right: 15px;
+    font-size: 100px; /* Boyutu 45'ten 60'a çıkardık */
+    font-weight: 900; /* En kalın hali */
+    color: var(--haring-dark-blue);
+    cursor: pointer;
+    line-height: 1; /* X'in etrafındaki gereksiz boşluğu alır */
+    transition: transform 0.2s ease, color 0.2s ease;
+    z-index: 1001;
+}
+
+.close:hover {
+    transform: scale(1.2) rotate(90deg); /* Üzerine gelince büyür ve döner */
+    color: var(--haring-red); /* Haring kırmızısına döner */
+}
+
+.modal-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+margin-bottom: 25px;
+background: #fff;
+border: 5px solid var(--haring-dark-blue);
+padding: 15px;
+box-shadow: 10px 10px 0px var(--haring-blue);
+}
+
+.modal-card img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+border: 4px solid var(--haring-dark-blue);
+margin-bottom: 10px;
+}
+
+.modal-card h3 {
+font-size: 1.5rem;
+color: var(--haring-blue);
+text-transform: uppercase;
+}
+
+.modal-card p.price {
+background: var(--haring-red);
+color: #fff;
+padding: 8px 20px;
+font-size: 1.3rem;
+font-weight: 900;
+border: 4px solid var(--haring-dark-blue);
+margin-top: 10px;
+transform: rotate(2deg);
+}
+
+.derek-signature {
+text-align: center;
+padding: 25px;
+font-family: 'Permanent Marker', cursive;
+font-size: 1.3rem;
+background: var(--haring-dark-blue);
+color: var(--haring-yellow);
+margin-top: 60px;
+letter-spacing: 3px;
+border-top: 5px solid var(--haring-red);
+}
+
+@media (max-width: 600px) {
+header { flex-direction: column; gap: 15px; }
+.logo div { font-size: 1.4rem; }
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">
+<span>BG</span>
+<div>Burger Menu</div>
+</div>
+<div class="lang-switch">
+<button onclick="switchLang('en')">EN</button>
+<button class="active" onclick="switchLang('tr')">TR</button>
+</div>
+</header>
+
+<main>
+<div class="menu-grid">
+    <div class="menu-card" onclick="openModal('classic')">
+        <img src="cheeseburger.avif" alt="Classic Burger">
+        <h3 data-en="Classics" data-tr="Klasikler">Classics</h3>
+        <p data-en="Our most loved burgers" data-tr="En sevilen burgerlar">Our most loved burgers</p>
+    </div>
+
+    <div class="menu-card" onclick="openModal('signature')">
+        <img src="hamburger.avif" alt="Signature Burger">
+        <h3 data-en="Signature Burgers" data-tr="İmza Burgerler">Signature Burgers</h3>
+        <p data-en="Chef’s special creations" data-tr="Şefin özel kompozisyonları">Chef’s special creations</p>
+    </div>
+
+    <div class="menu-card" onclick="openModal('sides')">
+        <img src="patates kizartmasi.avif" alt="Sides">
+        <h3 data-en="Sides" data-tr="Yan Ürünler">Sides</h3>
+        <p data-en="Perfect with any burger" data-tr="Her burgerin yanında mükemmel">Perfect with any burger</p>
+    </div>
+
+    <div class="menu-card" onclick="openModal('drinks')">
+        <img src="kola.avif" alt="Drinks">
+        <h3 data-en="Drinks & Shakes" data-tr="İçecekler & Milkshake">Drinks & Shakes</h3>
+        <p data-en="Cool, creamy, refreshing" data-tr="Serinletici ve lezzetli">Cool, creamy, refreshing</p>
+    </div>
+</div>
+</main>
+
+<div class="derek-signature">
+    MADE BY DEREK DİJİTAL 2026
+</div>
+
+<div id="dynamicModal" class="modal">
+    <div class="modal-content"></div>
+</div>
+
+<script>
+let currentLang = "en";
+
+const menuItems = {
+classic: [
+{ name: { en: "Cheeseburger", tr: "Cheeseburger" }, desc: { en: "Juicy beef with melted cheese", tr: "Dana et, eritilmiş peynir" }, img: "cheeseburger.avif", price:{en:"$5.99", tr:"380tl"} },
+{ name: { en: "Homemade Burger", tr: "Ev Yapımı Burger" }, desc: { en: "Homemade patty special sauce", tr: "Ev yapımı köfte ve özel sos" }, img: "Homemade hamburger.avif", price:{en:"$5", tr:"340tl"} },
+{ name: { en: "Crispy Chicken", tr: "Çıtır Tavuk" }, desc: { en: "Crispy chicken toppings", tr: "Çıtır tavuk ve taze malzemeler" }, img: "Crispy Chicken Burger.avif", price:{en:"$4.80", tr:"300tl"} },
+],
+signature: [
+{ name: { en: "BBQ Delight", tr: "BBQ Keyfi" }, desc: { en: "Beef patty with BBQ sauce", tr: "BBQ soslu dana köftesi" }, img: "bbq-burger.avif", price:{en:"$5.99", tr:"380tl"} },
+{ name: { en: "Truffle Burger", tr: "Trüf Burger" }, desc: { en: "Gourmet beef with truffle mayo", tr: "Gurme dana ve trüf mayonez" }, img: "truffle burger.avif",price:{en:"$5.99", tr:"380tl"} },
+{ name: { en: "Spicy Inferno", tr: "Acı Inferno" }, desc: { en: "Hot beef with jalapenos", tr: "Acılı dana ve jalapeno" }, img: "spicy burger.avif",price:{en:"$5.99", tr:"380tl"} },
+],
+sides: [
+{ name: { en: "Fries", tr: "Patates Kızartması" }, desc: { en: "Crispy golden fries", tr: "Kıtır altın kızartma" }, img: "patates kizartmasi.avif", price:{en:"$4", tr:"280tl"} },
+{ name: { en: "Onion Rings", tr: "Soğan Halkası" }, desc: { en: "Crunchy onion rings", tr: "Kıtır soğan halkası" }, img: "soganhalkasi.avif", price:{en:"$4", tr:"280tl"} },
+{ name: { en: "Mozzarella Sticks", tr: "Mozzarella Çubuk" }, desc: { en: "Cheesy sticks", tr: "Peynirli çubuklar" }, img: "Mozzarella-Sticks.avif" ,price:{en:"$4", tr:"280tl"} },
+],
+drinks: [
+{ name: { en: "Cola", tr: "Kola" }, desc: { en: "Refreshing soda", tr: "Serinletici gazlı içecek" }, img: "kola.avif",price:{en:"$2", tr:"180tl"} },
+{ name: { en: "Milkshake", tr: "Milkshake" }, desc: { en: "Creamy milkshake", tr: "Kremalı milkshake" }, img: "kirazli_milkshake.avif",price:{en:"$2", tr:"180tl"} },
+{ name: { en: "Lemonade", tr: "Limonata" }, desc: { en: "Freshly squeezed", tr: "Taze sıkılmış limonata" }, img: "limonata.avif", price:{en:"$2", tr:"180tl"} },
+]
+};
+
+function switchLang(lang) {
+currentLang = lang;
+document.querySelectorAll("[data-en], [data-tr]").forEach(el => {
+el.textContent = el.getAttribute(`data-${lang}`);
+});
+document.querySelectorAll(".lang-switch button").forEach(btn => btn.classList.remove("active"));
+const activeBtn = document.querySelector(`.lang-switch button[onclick="switchLang('${lang}')"]`);
+if(activeBtn) activeBtn.classList.add("active");
+}
+
+function openModal(category) {
+const modal = document.getElementById("dynamicModal");
+const content = modal.querySelector(".modal-content");
+content.innerHTML = `<span class="close" onclick="closeModal('dynamicModal')">&times;</span>`;
+menuItems[category].forEach(item => {
+content.innerHTML += `
+<div class="modal-card">
+<img src="${item.img}" alt="${item.name[currentLang]}">
+<h3>${item.name[currentLang]}</h3>
+<p>${item.desc[currentLang]}</p>
+<p class="price">${item.price[currentLang]}</p>
+</div>
+`;
+});
+modal.style.display = "flex";
+}
+
+function closeModal(id) {
+document.getElementById(id).style.display = "none";
+}
+
+switchLang('tr');
+
+window.onclick = function(event) {
+const modal = document.getElementById("dynamicModal");
+if(event.target === modal) modal.style.display = "none";
+};
+</script>
+</body>
+</html>
